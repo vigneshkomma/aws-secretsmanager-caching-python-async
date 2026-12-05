@@ -25,10 +25,10 @@ An **async-native** Python caching client for [AWS Secrets Manager](https://aws.
 ## Installation
 
 ```bash
-pip install aiobotocore
+pip install aws-secretsmanager-caching
 ```
 
-> **Note:** The async variant requires `aiobotocore` for the underlying AWS SDK calls.
+> **Note:** `aiobotocore` is installed automatically as a dependency.
 
 ---
 
