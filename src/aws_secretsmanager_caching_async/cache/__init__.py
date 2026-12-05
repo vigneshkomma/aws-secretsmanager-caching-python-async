@@ -5,5 +5,6 @@
 """
 from aws_secretsmanager_caching_async.cache.items import SecretCacheItem, SecretCacheObject, SecretCacheVersion
 from aws_secretsmanager_caching_async.cache.lru import LRUCache
+from aws_secretsmanager_caching_async.cache.secret_cache_hook import SecretCacheHook
 
-__all__ = ["SecretCacheObject", "SecretCacheItem", "SecretCacheVersion", "LRUCache"]
+__all__ = ["SecretCacheObject", "SecretCacheItem", "SecretCacheVersion", "LRUCache", "SecretCacheHook"]
