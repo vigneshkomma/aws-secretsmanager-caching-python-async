@@ -28,7 +28,7 @@ An **async-native** Python caching client for [AWS Secrets Manager](https://aws.
 pip install aiobotocore
 ```
 
-> **Note:** This library is not yet published on PyPI. To install locally, see [Development](#development).
+> **Note:** The async variant requires `aiobotocore` for the underlying AWS SDK calls.
 
 ---
 
