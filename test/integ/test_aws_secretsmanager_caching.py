@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 """
-Integration tests for aws_secretsmanager_caching.
+Integration tests for aws_secretsmanager_caching_async.
 These tests require actual AWS credentials and a running Secrets Manager endpoint.
 """
 import inspect
@@ -21,7 +21,7 @@ from uuid import uuid4
 
 import pytest
 
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)

@@ -94,7 +94,7 @@ config = SecretCacheConfig(
 ### With encryption hook
 
 ```python
-from aws_secretsmanager_caching.cache import SecretCacheHook
+from aws_secretsmanager_caching_async.cache import SecretCacheHook
 
 class EncryptionHook(SecretCacheHook):
     def put(self, obj):

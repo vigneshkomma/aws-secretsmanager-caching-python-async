@@ -11,13 +11,13 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 """
-Unit test suite for high-level functions in aws_secretsmanager_caching
+Unit test suite for high-level functions in aws_secretsmanager_caching_async
 """
 import pytest
 from unittest.mock import AsyncMock
 
-from aws_secretsmanager_caching.config import SecretCacheConfig
-from aws_secretsmanager_caching.secret_cache import SecretCache
+from aws_secretsmanager_caching_async.config import SecretCacheConfig
+from aws_secretsmanager_caching_async.secret_cache import SecretCache
 
 
 pytestmark = [pytest.mark.unit, pytest.mark.local]
@@ -221,7 +221,7 @@ class TestAwsSecretsManagerCaching:
 
         # Force refresh — patch asyncio.sleep to avoid the 2.5-10s jitter delay
         from unittest.mock import patch
-        with patch("aws_secretsmanager_caching.cache.items.asyncio.sleep", AsyncMock()):
+        with patch("aws_secretsmanager_caching_async.cache.items.asyncio.sleep", AsyncMock()):
             result = await cache.refresh_secret_now("test")
             assert result
 

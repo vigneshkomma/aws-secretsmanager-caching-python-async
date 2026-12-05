@@ -13,7 +13,7 @@ class SecretCache:
     """Secret Cache client for AWS Secrets Manager secrets"""
 
     try:
-        __version__ = version('aws_secretsmanager_caching')
+        __version__ = version('aws_secretsmanager_caching_async')
     except PackageNotFoundError:
         __version__ = '0.0.0'
 
@@ -21,7 +21,7 @@ class SecretCache:
         """Construct a secret cache. Not intended for direct use.
         Use ``await SecretCache.create()`` instead.
 
-        :type config: aws_secretsmanager_caching.SecretCacheConfig
+        :type config: aws_secretsmanager_caching_async.SecretCacheConfig
         :param config: Secret cache configuration (deep-copied)
 
         :type client: aiobotocore.client.BaseClient
@@ -35,14 +35,14 @@ class SecretCache:
     async def create(cls, config=None, client=None):
         """Async factory. Creates the cache with an aiobotocore client.
 
-        :type config: aws_secretsmanager_caching.SecretCacheConfig or None
+        :type config: aws_secretsmanager_caching_async.SecretCacheConfig or None
         :param config: Secret cache configuration (uses defaults if omitted)
 
         :type client: aiobotocore.client.BaseClient or None
         :param client: Pre-configured aiobotocore 'secretsmanager' client.
             If omitted, one is created automatically.
 
-        :rtype: aws_secretsmanager_caching.SecretCache
+        :rtype: aws_secretsmanager_caching_async.SecretCache
         :return: A fully initialized SecretCache instance.
         """
         if client is None:
@@ -64,7 +64,7 @@ class SecretCache:
         :type secret_id: str
         :param secret_id: The secret identifier
 
-        :rtype: aws_secretsmanager_caching.cache.SecretCacheItem
+        :rtype: aws_secretsmanager_caching_async.cache.SecretCacheItem
         :return: The associated cached secret item
         """
         secret = await self._cache.get(secret_id)

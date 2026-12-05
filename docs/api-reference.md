@@ -1,6 +1,6 @@
 # API Reference
 
-## `aws_secretsmanager_caching` (Top-Level Package)
+## `aws_secretsmanager_caching_async` (Top-Level Package)
 
 ### `SecretCache`
 
@@ -143,7 +143,7 @@ async def my_func(username: str, password: str, ...):
 
 ---
 
-## `aws_secretsmanager_caching.cache` (Internal)
+## `aws_secretsmanager_caching_async.cache` (Internal)
 
 > **Warning:** This module is considered internal. No guarantee is provided on the stability of these APIs. Directly reference at your own risk.
 

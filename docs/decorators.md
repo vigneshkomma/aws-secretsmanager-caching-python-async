@@ -3,7 +3,7 @@
 The library provides two decorators that inject cached secrets directly into your async functions. Both are available from the top-level package:
 
 ```python
-from aws_secretsmanager_caching import InjectSecretString, InjectKeywordedSecretString
+from aws_secretsmanager_caching_async import InjectSecretString, InjectKeywordedSecretString
 ```
 
 > **Important:** These decorators only work with `async` functions. Wrapping a sync function raises a `RuntimeError`, since the underlying `SecretCache` is async-only.
@@ -38,7 +38,7 @@ InjectSecretString(secret_id: str, cache: SecretCache)
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, InjectSecretString
+from aws_secretsmanager_caching_async import SecretCache, InjectSecretString
 
 async def main():
     cache = await SecretCache.create()
@@ -119,7 +119,7 @@ Given a secret `"db-credentials"` with JSON content:
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, InjectKeywordedSecretString
+from aws_secretsmanager_caching_async import SecretCache, InjectKeywordedSecretString
 
 async def main():
     cache = await SecretCache.create()

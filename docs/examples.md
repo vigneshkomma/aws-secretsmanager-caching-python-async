@@ -5,7 +5,7 @@
 ```python
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 cache: SecretCache | None = None
 
@@ -38,7 +38,7 @@ async def get_config():
 import asyncpg
 import asyncio
 import json
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 
 class DatabasePool:
@@ -89,7 +89,7 @@ asyncio.run(main())
 ```python
 import asyncio
 import json
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 # Global cache — reused across Lambda invocations for maximum benefit
 cache: SecretCache | None = None
@@ -124,7 +124,7 @@ def lambda_handler(event, context):
 ```python
 from celery import Celery
 import asyncio
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 app = Celery("tasks", broker="redis://localhost")
 
@@ -147,7 +147,7 @@ def process_order(self, order_id):
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 
 async def load_all_secrets(secret_ids: list[str]) -> dict[str, str]:
@@ -182,8 +182,8 @@ asyncio.run(main())
 ```python
 import zlib
 import json
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
-from aws_secretsmanager_caching.cache import SecretCacheHook
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async.cache import SecretCacheHook
 
 
 class CompressionHook(SecretCacheHook):
@@ -214,7 +214,7 @@ async def main():
 ```python
 import asyncio
 from datetime import datetime
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 
 async def health_check(cache: SecretCache, test_secret_id: str) -> dict:

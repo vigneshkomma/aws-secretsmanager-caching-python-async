@@ -16,7 +16,7 @@ class InjectSecretString:
         :type secret_id: str
         :param secret_id: The secret identifier
 
-        :type cache: aws_secretsmanager_caching.SecretCache
+        :type cache: aws_secretsmanager_caching_async.SecretCache
         :param cache: Secret cache
         """
 
@@ -74,7 +74,7 @@ class InjectKeywordedSecretString:
         :type secret_id: str
         :param secret_id: The secret identifier
 
-        :type cache: aws_secretsmanager_caching.SecretCache
+        :type cache: aws_secretsmanager_caching_async.SecretCache
         :param cache: Secret cache
         """
 

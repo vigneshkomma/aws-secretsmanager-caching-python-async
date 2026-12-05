@@ -16,9 +16,9 @@ Unit test suite for SecretCacheHook
 import pytest
 from unittest.mock import AsyncMock
 
-from aws_secretsmanager_caching.cache.secret_cache_hook import SecretCacheHook
-from aws_secretsmanager_caching.config import SecretCacheConfig
-from aws_secretsmanager_caching.secret_cache import SecretCache
+from aws_secretsmanager_caching_async.cache.secret_cache_hook import SecretCacheHook
+from aws_secretsmanager_caching_async.config import SecretCacheConfig
+from aws_secretsmanager_caching_async.secret_cache import SecretCache
 
 
 class DummySecretCacheHook(SecretCacheHook):

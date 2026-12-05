@@ -17,8 +17,8 @@ import pytest
 from datetime import timezone, datetime, timedelta
 from unittest.mock import AsyncMock, Mock, patch
 
-from aws_secretsmanager_caching.cache.items import SecretCacheObject, SecretCacheItem, SecretCacheVersion
-from aws_secretsmanager_caching.config import SecretCacheConfig
+from aws_secretsmanager_caching_async.cache.items import SecretCacheObject, SecretCacheItem, SecretCacheVersion
+from aws_secretsmanager_caching_async.config import SecretCacheConfig
 
 
 pytestmark = [pytest.mark.unit, pytest.mark.local]
@@ -124,7 +124,7 @@ class TestSecretCacheObject:
         assert sco._next_retry_time is not None
 
         # Patch refresh_secret_now to avoid the actual sleep
-        import aws_secretsmanager_caching.cache.items as items_module
+        import aws_secretsmanager_caching_async.cache.items as items_module
         with patch.object(items_module.asyncio, 'sleep', AsyncMock()):
             sco._execute_refresh = AsyncMock(return_value="refreshed")
             refreshed = await sco.refresh_secret_now()
@@ -141,7 +141,7 @@ class TestSecretCacheObject:
         sco = SecretCacheObject(SecretCacheConfig(), None, None)
         sco._execute_refresh = AsyncMock(side_effect=Exception("exception used for test"))
 
-        import aws_secretsmanager_caching.cache.items as items_module
+        import aws_secretsmanager_caching_async.cache.items as items_module
         with patch.object(items_module.asyncio, 'sleep', AsyncMock()):
             result = await sco.refresh_secret_now()
             assert not result
@@ -160,7 +160,7 @@ class TestSecretCacheObject:
         sco = SecretCacheObject(SecretCacheConfig(), None, None)
         sco._execute_refresh = AsyncMock(return_value="refreshed")
 
-        import aws_secretsmanager_caching.cache.items as items_module
+        import aws_secretsmanager_caching_async.cache.items as items_module
         with patch.object(items_module.asyncio, 'sleep', AsyncMock()):
             result = await sco.refresh_secret_now()
             assert result

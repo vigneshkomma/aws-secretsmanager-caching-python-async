@@ -8,7 +8,7 @@ The `SecretCache` is created via the async factory method `SecretCache.create()`
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 async def main():
     cache = await SecretCache.create()
@@ -68,7 +68,7 @@ If you need to customize the `aiobotocore` client (e.g., custom endpoint, region
 ```python
 import aiobotocore.session
 import aiobotocore.config
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 async def main():
     session = aiobotocore.session.AioSession()
@@ -98,7 +98,7 @@ Many applications store JSON in secrets. Here's a pattern for working with them:
 ```python
 import asyncio
 import json
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 async def main():
     cache = await SecretCache.create()
@@ -156,7 +156,7 @@ The cache can be used as an async context manager for automatic cleanup:
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 async def main():
     cache = await SecretCache.create()
@@ -182,7 +182,7 @@ A common pattern is to warm the cache on application startup:
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 async def startup():
     config = SecretCacheConfig(

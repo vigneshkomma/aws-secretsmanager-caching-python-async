@@ -14,7 +14,7 @@
 Unit test suite for config module
 """
 import pytest
-from aws_secretsmanager_caching.config import SecretCacheConfig
+from aws_secretsmanager_caching_async.config import SecretCacheConfig
 
 
 class TestSecretCacheConfig:

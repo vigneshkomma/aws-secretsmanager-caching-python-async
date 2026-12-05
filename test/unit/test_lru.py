@@ -14,7 +14,7 @@
 Unit test suite for LRU cache
 """
 import pytest
-from aws_secretsmanager_caching.cache.lru import LRUCache
+from aws_secretsmanager_caching_async.cache.lru import LRUCache
 
 
 pytestmark = [pytest.mark.unit, pytest.mark.local]

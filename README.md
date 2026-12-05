@@ -25,7 +25,7 @@ An **async-native** Python caching client for [AWS Secrets Manager](https://aws.
 ## Installation
 
 ```bash
-pip install aws-secretsmanager-caching
+pip install aws-secretsmanager-caching-async
 ```
 
 > **Note:** `aiobotocore` is installed automatically as a dependency.
@@ -36,7 +36,7 @@ pip install aws-secretsmanager-caching
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 
 async def main():
@@ -67,7 +67,7 @@ asyncio.run(main())
 ### Custom Configuration
 
 ```python
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 config = SecretCacheConfig(
     secret_refresh_interval=300,    # Refresh every 5 minutes (default: 3600)
@@ -88,7 +88,7 @@ If you already have an `aiobotocore` client (e.g. configured with custom credent
 ```python
 import aiobotocore.session
 import aiobotocore.config
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 session = aiobotocore.session.AioSession()
 client = await session.create_client(
@@ -107,7 +107,7 @@ Injects the raw secret string as the **first positional argument** to your async
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, InjectSecretString
+from aws_secretsmanager_caching_async import SecretCache, InjectSecretString
 
 async def main():
     cache = await SecretCache.create()
@@ -128,7 +128,7 @@ Injects specific fields from a **JSON secret** as named keyword arguments:
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, InjectKeywordedSecretString
+from aws_secretsmanager_caching_async import SecretCache, InjectKeywordedSecretString
 
 async def main():
     cache = await SecretCache.create()
@@ -149,7 +149,7 @@ asyncio.run(main())
 ### Error Handling
 
 ```python
-from aws_secretsmanager_caching import SecretCache
+from aws_secretsmanager_caching_async import SecretCache
 
 cache = await SecretCache.create()
 
@@ -166,8 +166,8 @@ The cache handles transient errors internally with exponential backoff. If all r
 Transform secrets before they are stored in or retrieved from the cache (e.g. for encryption):
 
 ```python
-from aws_secretsmanager_caching.cache import SecretCacheHook
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async.cache import SecretCacheHook
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 class MyEncryptionHook(SecretCacheHook):
     def put(self, obj):

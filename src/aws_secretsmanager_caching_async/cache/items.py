@@ -18,7 +18,7 @@ class SecretCacheObject:
     def __init__(self, config, client, secret_id):
         """Construct the secret cache object.
 
-        :type config: aws_secretsmanager_caching.SecretCacheConfig
+        :type config: aws_secretsmanager_caching_async.SecretCacheConfig
         :param config: Configuration for the cache.
 
         :type client: botocore.client.BaseClient
@@ -164,7 +164,7 @@ class SecretCacheItem(SecretCacheObject):
         """Construct a secret cache item.
 
 
-        :type config: aws_secretsmanager_caching.SecretCacheConfig
+        :type config: aws_secretsmanager_caching_async.SecretCacheConfig
         :param config: Configuration for the cache.
 
         :type client: botocore.client.BaseClient
@@ -249,7 +249,7 @@ class SecretCacheVersion(SecretCacheObject):
     def __init__(self, config, client, secret_id, version_id):
         """Construct the cache object for a secret version.
 
-        :type config: aws_secretsmanager_caching.SecretCacheConfig
+        :type config: aws_secretsmanager_caching_async.SecretCacheConfig
         :param config: Configuration for the cache.
 
         :type client: botocore.client.BaseClient

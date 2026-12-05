@@ -17,8 +17,8 @@ import json
 import pytest
 from unittest.mock import AsyncMock
 
-from aws_secretsmanager_caching.decorators import InjectKeywordedSecretString, InjectSecretString
-from aws_secretsmanager_caching.secret_cache import SecretCache
+from aws_secretsmanager_caching_async.decorators import InjectKeywordedSecretString, InjectSecretString
+from aws_secretsmanager_caching_async.secret_cache import SecretCache
 
 
 pytestmark = [pytest.mark.unit, pytest.mark.local]

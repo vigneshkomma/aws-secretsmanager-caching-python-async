@@ -42,7 +42,7 @@ This installs:
 
 ```python
 import asyncio
-from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
+from aws_secretsmanager_caching_async import SecretCache, SecretCacheConfig
 
 async def test():
     cache = await SecretCache.create()
